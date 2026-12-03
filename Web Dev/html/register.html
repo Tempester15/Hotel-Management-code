@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-wrap">
+    <!-- Registration form (US001) -->
+    <section class="card auth-card wide" id="register-card">
+      <a class="auth-brand" href="../index.html">
+        <span class="brand-mark">GA</span>
+        <span class="brand-text">Grand Azure<small>Customer Registration</small></span>
+      </a>
+      <h1>Create your account</h1>
+      <p class="muted">Fields marked <span style="color:var(--danger)">*</span> are required.</p>
+
+      <form id="register-form" novalidate>
+        <fieldset>
+          <legend>1. Personal Information</legend>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="custName">Customer Name <span class="req">*</span></label>
+              <input type="text" id="custName" name="custName" maxlength="50" autocomplete="name">
+              <small class="hint">Up to 50 characters</small>
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email">
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile Number <span class="req">*</span></label>
+              <div class="input-group">
+                <select id="countryCode" name="countryCode" aria-label="Country code">
+                  <option value="">Code</option>
+                  <option value="+91" selected>+91 IN</option>
+                  <option value="+1">+1 US</option>
+                  <option value="+44">+44 UK</option>
+                  <option value="+61">+61 AU</option>
+                  <option value="+65">+65 SG</option>
+                  <option value="+971">+971 AE</option>
+                </select>
+                <input type="tel" id="mobile" name="mobile" maxlength="10" inputmode="numeric" placeholder="10-digit number">
+              </div>
+              <small class="error"></small>
+            </div>
+            <div class="field full">
+              <label for="address">Address <span class="req">*</span></label>
+              <textarea id="address" name="address" maxlength="200" placeholder="House / street, city, state, PIN code"></textarea>
+              <small class="error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Username and Password</legend>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="customerId">Customer ID <span class="req">*</span></label>
+              <input type="text" id="customerId" name="customerId" minlength="5" maxlength="20" autocomplete="username">
+              <small class="hint">5–20 characters: letters, digits, dot or underscore. You will use this to log in.</small>
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="password">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" maxlength="30" autocomplete="new-password">
+                <button type="button" class="toggle-pw" data-target="password">Show</button>
+              </div>
+              <ul class="pw-rules" id="pw-rules">
+                <li data-rule="len">8–30 characters</li>
+                <li data-rule="upper">Uppercase</li>
+                <li data-rule="lower">Lowercase</li>
+                <li data-rule="special">Special character</li>
+              </ul>
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="confirmPassword" name="confirmPassword" maxlength="30" autocomplete="new-password">
+                <button type="button" class="toggle-pw" data-target="confirmPassword">Show</button>
+              </div>
+              <small class="error"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-gold">Register</button>
+          <button type="reset" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+      <p class="auth-footer">Already registered? <a href="login.html">Log in</a></p>
+    </section>
+
+    <!-- Acknowledgement screen -->
+    <section class="card auth-card success-panel" id="ack" hidden>
+      <div class="success-icon">✓</div>
+      <p class="success-title">Consumer Registration successful.</p>
+      <p class="muted">Please note your User ID. You can log in with either your User ID or your Customer ID.</p>
+      <div class="id-box" id="ack-userid"></div>
+      <dl class="detail-list">
+        <dt>User ID</dt><dd id="ack-userid-2"></dd>
+        <dt>Customer ID</dt><dd id="ack-customerid"></dd>
+        <dt>Name</dt><dd id="ack-name"></dd>
+        <dt>Email</dt><dd id="ack-email"></dd>
+        <dt>Mobile</dt><dd id="ack-mobile"></dd>
+      </dl>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-gold" href="login.html">Proceed to Login</a>
+        <a class="btn btn-outline" href="../index.html">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+</html>

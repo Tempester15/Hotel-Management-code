@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <!-- Customer home (US004) / Admin home (US005) -->
+  <main class="container">
+    <section class="hero-welcome">
+      <h1 id="hero-title">Welcome</h1>
+      <p id="hero-sub"></p>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <h2>Quick access</h2>
+    <section class="quick-links" id="quick-links"></section>
+
+    <section class="card" style="margin-top:24px">
+      <div class="card-head">
+        <h2 id="activity-title">Activity</h2>
+        <a class="btn btn-outline btn-sm" id="activity-link" href="bookings.html">View all</a>
+      </div>
+      <div class="table-wrap" id="activity"></div>
+    </section>
+  </main>
+
+  <!-- Checkout notification pop-up (US013) -->
+  <div class="modal-backdrop" id="checkout-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <div class="success-icon">✓</div>
+      <h2 id="checkout-title">Thank you for choosing us, a trusted hotel.</h2>
+      <p>For more details, contact <a href="support.html">customer support</a>.</p>
+      <p class="muted" id="checkout-ref"></p>
+      <div class="actions">
+        <a class="btn btn-gold" href="support.html#feedback">Give Feedback</a>
+        <a class="btn btn-danger" href="complaint.html">Register a Complaint</a>
+        <button type="button" class="btn btn-ghost" id="close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/home.js"></script>
+</body>
+</html>

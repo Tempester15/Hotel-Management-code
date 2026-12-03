@@ -1,0 +1,61 @@
+Here's a command for each story. I assumed the files have no header row and that fields with a stated separator are split on exactly that character. If your files have a header line, add NR>1 && at the start of the awk condition (or tail -n +2 file | before the command).
+
+US001: Available rooms (room type and date)
+
+Fields: UserID | UserName | RoomType | Status | Price range | Date
+
+bash
+awk -F'|' '$4=="Available" {print $3 "|" $6}' roomstatus.txt
+
+The story doesn't name a separator for this file, so I used |. If your fields have spaces around the pipes, use this version, which trims them:
+
+bash
+awk -F' *\\| *' '$4=="Available" {print $3 "|" $6}' roomstatus.txt
+US002: Count of approved reservations
+
+Fields: Booking ID | Guest name | Status | Room type
+
+bash
+awk -F'|' '$3=="Approved" {c++} END {print c+0}' Reservation.txt
+
+A simpler version, which counts "Approved" anywhere on the line:
+
+bash
+grep -c "Approved" Reservation.txt
+US003: Booking ID, guest name and upcoming booking date, newest date first
+
+Fields: Booking ID | Guest name | Contact | Check-in/out | Upcoming booking date
+
+bash
+cut -d'|' -f1,2,5 Bookings.txt | sort -t'|' -k3,3r
+
+This works if the dates are in YYYY-MM-DD format. If they're DD-MM-YYYY, sort by year, then month, then day:
+
+bash
+cut -d'|' -f1,2,5 Bookings.txt | sort -t'|' -k3.7,3.10r -k3.4,3.5r -k3.1,3.2r
+US004: Search for guest "Sharan", or print "No details found"
+
+Fields are comma-separated: Booking ID, Guest name, Contact, Check-in, Check-out
+
+bash
+awk -F',' '$2=="Sharan" {print; f=1} END {if (!f) print "No details found"}' Reservation.txt
+
+A simpler grep version:
+
+bash
+grep -w "Sharan" Reservation.txt || echo "No details found"
+US005: Count of active complaints
+
+Fields: GuestId | GuestName | ComplaintType | Category | RoomNo | Phone | StatusOfComplaint
+
+bash
+awk -F'|' 'tolower($7)=="active" {c++} END {print c+0}' Complaints.txt
+
+The story says "comma" but shows |, so I used |. I matched the whole status field on purpose. A plain grep -c Active would also count statuses like "Inactive".
+
+US006: Average bill of all guests
+
+Fields: GuestId | GuestName | Phone | RoomNo | Dates | Bill Amount | Mode of Payment
+
+bash
+awk -F'|' '{sum+=$6; n++} END {if (n) printf "Average bill: %.2f\n", sum/n}' bill.txt

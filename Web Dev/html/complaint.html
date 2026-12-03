@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Complaint | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <!-- Complaint register page (US013) -->
+  <main class="container narrow">
+    <div class="page-head">
+      <div><h1>Register a Complaint</h1><p>Tell us what went wrong and our team will contact you.</p></div>
+    </div>
+
+    <form class="card" id="complaint-form" novalidate>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="type">Type of complaint <span class="req">*</span></label>
+          <select id="type" name="type">
+            <option value="">Select complaint type</option>
+            <option>Room cleanliness</option>
+            <option>Maintenance / repair</option>
+            <option>Noise disturbance</option>
+            <option>Staff behaviour</option>
+            <option>Billing issue</option>
+            <option>Food &amp; beverage</option>
+            <option>Other</option>
+          </select>
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="roomNumber">Room number <span class="req">*</span></label>
+          <input type="text" id="roomNumber" name="roomNumber" maxlength="3" inputmode="numeric" list="my-rooms" placeholder="e.g. 301">
+          <datalist id="my-rooms"></datalist>
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="contact">Contact number <span class="req">*</span></label>
+          <input type="tel" id="contact" name="contact" maxlength="10" inputmode="numeric">
+          <small class="error"></small>
+        </div>
+        <div class="field full">
+          <label for="customerId">Customer ID <span class="req">*</span></label>
+          <input type="text" id="customerId" name="customerId" maxlength="13" inputmode="numeric">
+          <small class="hint">Your 13-digit User ID</small>
+          <small class="error"></small>
+        </div>
+        <div class="field full">
+          <label for="description">Complaint details <span class="req">*</span></label>
+          <textarea id="description" name="description" maxlength="500" placeholder="Describe the issue"></textarea>
+          <small class="error"></small>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button type="submit" class="btn btn-danger">Submit Complaint</button>
+        <button type="reset" class="btn btn-outline">Reset</button>
+        <a class="btn btn-ghost" href="support.html">Back to Support</a>
+      </div>
+    </form>
+
+    <section class="card success-panel" id="complaint-success" hidden>
+      <div class="success-icon">✓</div>
+      <p class="success-title">Complaint registered</p>
+      <p class="muted">Our team will contact you within 24 hours. Please quote this reference:</p>
+      <div class="id-box" id="complaint-id"></div>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-gold" href="home.html">Back to Home</a>
+        <a class="btn btn-outline" href="support.html">Customer Support</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/complaint.js"></script>
+</body>
+</html>

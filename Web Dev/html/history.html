@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking History | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Booking History</h1><p id="history-sub">Your previous stays with us.</p></div>
+    </div>
+
+    <!-- Admin: look up a guest (US011) -->
+    <form class="card" id="lookup-form" novalidate hidden>
+      <div class="inline-form">
+        <div class="field">
+          <label for="lookupId">User ID</label>
+          <input type="text" id="lookupId" maxlength="20" placeholder="13-digit User ID or Customer ID">
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="btn btn-gold">View history</button>
+      </div>
+      <p class="muted" style="margin:10px 0 0; font-size:.8rem">Demo guest: <code>4820193746251</code> (guest01)</p>
+    </form>
+
+    <!-- Results (customer US010 / admin US011) -->
+    <section id="results" hidden>
+      <div id="guest-info"></div>
+      <div class="stats" id="summary"></div>
+      <section class="card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Reservation ID</th><th>Check-in date</th><th>Check-out date</th><th>Room number</th><th>Room type</th><th class="num">Bill amount</th><th>Booking date</th></tr>
+            </thead>
+            <tbody id="history-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/history.js"></script>
+</body>
+</html>

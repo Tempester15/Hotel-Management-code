@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <main class="container">
+    <!-- ===== Customer: new reservation (US006) ===== -->
+    <section id="customer-view" hidden>
+      <div class="page-head">
+        <div><h1>New Reservation</h1><p>Choose your dates and room. Your booking is confirmed once the front office approves it.</p></div>
+      </div>
+
+      <div class="grid-aside" id="reserve-layout">
+        <form class="card" id="reserve-form" novalidate>
+          <fieldset>
+            <legend>Stay details</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="checkIn">Check-in date <span class="req">*</span></label>
+                <input type="date" id="checkIn" name="checkIn">
+                <small class="error"></small>
+              </div>
+              <div class="field">
+                <label for="checkOut">Check-out date <span class="req">*</span></label>
+                <input type="date" id="checkOut" name="checkOut">
+                <small class="error"></small>
+              </div>
+              <div class="field">
+                <label for="guests">Number of guests <span class="req">*</span></label>
+                <input type="number" id="guests" name="guests" min="1" max="6" step="1" value="1" inputmode="numeric">
+                <small class="hint">Whole number, 1–6</small>
+                <small class="error"></small>
+              </div>
+              <div class="field">
+                <label for="roomType">Room preference <span class="req">*</span></label>
+                <select id="roomType" name="roomType"></select>
+                <small class="error"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Personal information</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="guestName">Name <span class="req">*</span></label>
+                <input type="text" id="guestName" name="guestName" maxlength="50">
+                <small class="error"></small>
+              </div>
+              <div class="field">
+                <label for="contact">Contact number <span class="req">*</span></label>
+                <input type="tel" id="contact" name="contact" maxlength="10" inputmode="numeric" placeholder="10-digit number">
+                <small class="error"></small>
+              </div>
+              <div class="field full">
+                <label for="requests">Special requests</label>
+                <textarea id="requests" name="requests" maxlength="300" placeholder="Optional, e.g. late arrival or extra bed"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions" style="margin-top:0">
+            <button type="submit" class="btn btn-gold">Submit Reservation</button>
+            <button type="reset" class="btn btn-outline">Clear</button>
+          </div>
+        </form>
+
+        <aside class="card">
+          <h2>Price estimate</h2>
+          <dl class="detail-list" style="margin:0; max-width:none">
+            <dt>Room</dt><dd id="est-room">—</dd>
+            <dt>Rate / night</dt><dd id="est-rate">—</dd>
+            <dt>Nights</dt><dd id="est-nights">—</dd>
+            <dt>Room charges</dt><dd id="est-sub">—</dd>
+            <dt>GST (12%)</dt><dd id="est-tax">—</dd>
+            <dt>Estimated total</dt><dd id="est-total" style="color:var(--navy); font-size:1.15rem">—</dd>
+          </dl>
+          <p class="muted" style="margin:14px 0 0; font-size:.82rem">Extra services used during your stay are added to the final bill.</p>
+        </aside>
+      </div>
+
+      <section class="card success-panel" id="reserve-success" hidden>
+        <div class="success-icon">✓</div>
+        <p class="success-title">Reservation Successful</p>
+        <p class="muted">Your booking request has been sent to the front office for approval.</p>
+        <div>Booking ID</div>
+        <div class="id-box" id="success-id"></div>
+        <dl class="detail-list" id="success-details"></dl>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn-gold" href="bookings.html">View My Bookings</a>
+          <button type="button" class="btn btn-outline" id="new-reservation">Make Another Reservation</button>
+          <a class="btn btn-ghost" href="home.html">Back to Home</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== Admin: approve / reject and check-in (US007) ===== -->
+    <section id="admin-view" hidden>
+      <div class="page-head">
+        <div><h1>Reservation Management</h1><p>Approve or reject reservation requests and check guests in.</p></div>
+        <div class="field" style="margin:0; min-width:200px">
+          <label for="status-filter">Show</label>
+          <select id="status-filter">
+            <option value="Pending">Pending requests</option>
+            <option value="Approved">Approved (awaiting check-in)</option>
+            <option value="CheckedIn">Checked in</option>
+            <option value="Rejected">Rejected</option>
+            <option value="All">All reservations</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="admin-notice"></div>
+      <div id="admin-msg" role="status"></div>
+
+      <section class="card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Booking ID</th><th>Guest</th><th>Stay</th><th>Room type</th><th>Room no.</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="admin-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Checked-in guests</h2></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Booking ID</th><th>Guest</th><th>User ID</th><th>Room no.</th><th>Room type</th><th>Check-in</th><th>Check-out</th></tr></thead>
+            <tbody id="checkedin-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/reservation.js"></script>
+</body>
+</html>

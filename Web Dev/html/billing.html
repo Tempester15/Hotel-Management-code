@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <main class="container">
+    <!-- ===== Customer: view bill (US008) ===== -->
+    <section id="customer-view" hidden>
+      <div class="page-head">
+        <div><h1>Checkout &amp; Billing</h1><p>Your total bill for the current stay, including room charges and extra services.</p></div>
+      </div>
+      <div id="customer-bill"></div>
+    </section>
+
+    <!-- ===== Admin: generate invoice (US009) ===== -->
+    <section id="admin-view" hidden>
+      <div class="page-head no-print">
+        <div><h1>Billing – Invoice Generation</h1><p>Enter a guest's User ID to review their charges and generate an invoice.</p></div>
+      </div>
+
+      <form class="card no-print" id="lookup-form" novalidate>
+        <div class="inline-form">
+          <div class="field">
+            <label for="lookupId">User ID</label>
+            <input type="text" id="lookupId" name="lookupId" maxlength="20" placeholder="13-digit User ID or Customer ID">
+            <small class="error"></small>
+          </div>
+          <button type="submit" class="btn btn-gold">Find guest</button>
+        </div>
+        <p class="hint muted" style="margin:10px 0 0; font-size:.8rem">Demo guest: <code>4820193746251</code> (guest01)</p>
+      </form>
+
+      <div id="admin-invoice"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/billing.js"></script>
+</body>
+</html>

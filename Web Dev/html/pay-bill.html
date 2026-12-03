@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Bill | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <!-- Pay Bill (US014) -->
+  <main class="container narrow">
+    <div class="page-head no-print">
+      <div><h1>Pay Bill</h1><p id="pay-sub">Settle your bill to complete checkout.</p></div>
+    </div>
+
+    <ol class="steps no-print" id="steps">
+      <li data-step="1" class="current">1. Payment</li>
+      <li data-step="2">2. Card details</li>
+      <li data-step="3">3. Confirmation</li>
+    </ol>
+
+    <div id="no-bill" hidden></div>
+
+    <!-- Step 1: amount and mode -->
+    <section class="card" id="step-1" hidden>
+      <form id="mode-form" novalidate>
+        <div class="field amount-field">
+          <label for="billAmount">Bill amount</label>
+          <input type="text" id="billAmount" readonly aria-readonly="true">
+          <small class="hint" id="bill-ref"></small>
+        </div>
+        <div class="field">
+          <span style="font-weight:600; font-size:.88rem; margin-bottom:5px">Mode of payment</span>
+          <div class="pay-modes" role="radiogroup" aria-label="Mode of payment">
+            <label class="pay-mode"><input type="radio" name="mode" value="Debit"> 💳 Debit card</label>
+            <label class="pay-mode"><input type="radio" name="mode" value="Credit"> 💳 Credit card</label>
+          </div>
+          <small class="error"></small>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-gold">Pay Now</button>
+          <a class="btn btn-outline" href="home.html">Back to Home</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 2: card details -->
+    <section class="card" id="step-2" hidden>
+      <form id="card-form" novalidate autocomplete="off">
+        <span class="card-label" id="card-label">Credit Card</span>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="cardNo">Card No</label>
+            <input type="text" id="cardNo" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="cc-number">
+            <small class="error"></small>
+          </div>
+          <div class="field full">
+            <label for="holder">Card Holder Name</label>
+            <input type="text" id="holder" maxlength="40" placeholder="As printed on the card" autocomplete="cc-name">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="expiry">Expiry Date</label>
+            <input type="text" id="expiry" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="cvv">CVV</label>
+            <input type="password" id="cvv" inputmode="numeric" maxlength="3" placeholder="•••" autocomplete="cc-csc">
+            <small class="error"></small>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top:6px">Amount to be charged: <strong id="charge-amount"></strong></div>
+        <div class="actions">
+          <button type="submit" class="btn btn-gold">Make Payment</button>
+          <button type="button" class="btn btn-outline" id="back-step">Back</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: confirmation + invoice -->
+    <section id="step-3" hidden>
+      <div class="card success-panel no-print">
+        <div class="success-icon">✓</div>
+        <p class="success-title">Payment Successful</p>
+        <p class="muted">Thank you. Your checkout is complete.</p>
+        <div>Transaction ID</div>
+        <div class="id-box" id="txn-id"></div>
+      </div>
+      <div class="card" id="invoice"></div>
+      <div class="actions">
+        <a class="btn btn-gold" href="home.html">Back to Home</a>
+        <button type="button" class="btn btn-outline" id="print">Print invoice</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/pay-bill.js"></script>
+</body>
+</html>

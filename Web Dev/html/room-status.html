@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Status | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <!-- Room status (US012) – admin only -->
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Room Status</h1><p>Enter a Customer ID to see tonight's room availability by floor.</p></div>
+    </div>
+
+    <form class="card" id="status-form" novalidate>
+      <div class="inline-form">
+        <div class="field">
+          <label for="customerId">Customer ID</label>
+          <input type="text" id="customerId" inputmode="numeric" maxlength="13" placeholder="13-digit number">
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="btn btn-gold">Submit</button>
+      </div>
+      <p class="muted" style="margin:10px 0 0; font-size:.8rem">Demo guest: <code>4820193746251</code></p>
+    </form>
+
+    <section id="status-result" hidden>
+      <div id="customer-strip"></div>
+      <div class="stats" id="room-summary"></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Room availability</h2>
+          <div class="legend"><span class="lg-vacant">Vacant</span><span class="lg-booked">Booked</span></div>
+        </div>
+        <div id="floors"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Price by number of rooms</h2><small class="muted">Per night, before GST</small></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Room type</th><th class="num">Vacant</th><th class="num">1 room</th><th class="num">2 rooms</th><th class="num">3 rooms</th><th class="num">4 rooms</th></tr></thead>
+            <tbody id="price-rows"></tbody>
+          </table>
+        </div>
+
+        <form id="calc-form" class="inline-form" style="margin-top:18px" novalidate>
+          <div class="field">
+            <label for="calc-type">Room type</label>
+            <select id="calc-type"></select>
+          </div>
+          <div class="field">
+            <label for="calc-rooms">Number of rooms</label>
+            <input type="number" id="calc-rooms" min="1" max="10" value="1" step="1">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="calc-nights">Nights</label>
+            <input type="number" id="calc-nights" min="1" max="30" value="1" step="1">
+            <small class="error"></small>
+          </div>
+        </form>
+        <div class="alert alert-info" style="margin-top:14px" id="calc-result"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/room-status.js"></script>
+</body>
+</html>

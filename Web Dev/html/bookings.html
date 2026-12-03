@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookings | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-auth>
+  <header id="app-header"></header>
+
+  <!-- Upcoming bookings (US015) -->
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Upcoming Bookings</h1><p id="bookings-sub">Your upcoming reservations.</p></div>
+      <a class="btn btn-gold" href="reservation.html" id="new-btn">+ New reservation</a>
+    </div>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table class="table">
+          <thead id="bookings-head"></thead>
+          <tbody id="bookings-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Grand Azure Hotel · Hotel Management System</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/bookings.js"></script>
+</body>
+</html>

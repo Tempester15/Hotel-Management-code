@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Grand Azure Hotel</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-wrap">
+    <!-- Customer login (US002) and Admin login (US003) -->
+    <section class="card auth-card">
+      <a class="auth-brand" href="../index.html">
+        <span class="brand-mark">GA</span>
+        <span class="brand-text">Grand Azure<small>Hotel Management System</small></span>
+      </a>
+
+      <div class="role-tabs" role="tablist" aria-label="Login as">
+        <button type="button" role="tab" data-role="customer" aria-selected="true">Customer</button>
+        <button type="button" role="tab" data-role="admin" aria-selected="false">Admin</button>
+      </div>
+
+      <h1 id="login-title">Customer Login</h1>
+      <div class="alert alert-danger" id="form-error" role="alert" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="userId">User ID</label>
+          <input type="text" id="userId" name="userId" minlength="5" maxlength="20" autocomplete="username">
+          <small class="hint">Your Customer ID (5–20 characters) or 13-digit User ID</small>
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" maxlength="30" autocomplete="current-password">
+            <button type="button" class="toggle-pw" data-target="password">Show</button>
+          </div>
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Login</button>
+      </form>
+
+      <p class="auth-footer" id="register-link">New customer? <a href="register.html">Register here</a></p>
+      <div class="demo-box">
+        Demo accounts: Customer <code>guest01</code> / <code>Guest@123</code> · Admin <code>admin</code> / <code>Admin@123</code>
+      </div>
+      <p class="auth-footer"><a href="../index.html">← Back to home</a></p>
+    </section>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>
